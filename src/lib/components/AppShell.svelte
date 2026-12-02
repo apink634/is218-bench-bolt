@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import AppHeader, { type NavItem } from './AppHeader.svelte';
-  import type { RouteId } from '$app/types';
+  import AppHeader, { type NavItem, type StaticRouteId } from './AppHeader.svelte';
   import type { UserSession } from '../domain/types';
 
   let {
@@ -9,7 +8,7 @@
     items,
     homePath,
     children,
-  }: { user: UserSession; items: NavItem[]; homePath: RouteId; children: Snippet } = $props();
+  }: { user: UserSession; items: NavItem[]; homePath: StaticRouteId; children: Snippet } = $props();
 </script>
 
 <a class="skip-link" href="#main">Skip to main content</a>

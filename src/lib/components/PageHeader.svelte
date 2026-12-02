@@ -64,4 +64,18 @@
     color: var(--color-ink);
     font-weight: 700;
   }
+  @media (max-width: 600px) {
+    .page-header {
+      flex-wrap: wrap;
+      padding-top: 1.5rem;
+    }
+
+    .right {
+      width: 100%;
+    }
+
+    .avatar {
+      display: none;
+    }
+  }
 </style>
