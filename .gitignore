@@ -8,3 +8,10 @@ __pycache__/
 *.egg-info/
 instance/
 *.sqlite3
+
+# SvelteKit and browser tests
+node_modules/
+.svelte-kit/
+build/
+playwright-report/
+test-results/
