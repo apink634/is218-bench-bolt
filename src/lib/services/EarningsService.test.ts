@@ -38,6 +38,22 @@ it('reports zero earnings when nothing is complete', () => {
   });
 });
 
+it('groups completed earnings by the local completion month in chronological order', () => {
+  const earnings = new EarningsService({
+    list: () => [
+      repairRequest({ status: 'complete', completedAt: '2026-12-01T06:00:00.000Z' }),
+      repairRequest({ status: 'complete', completedAt: '2026-12-01T02:00:00.000Z' }),
+      repairRequest({ status: 'complete', completedAt: '2026-11-03T12:00:00.000Z' }),
+      repairRequest({ status: 'in_progress' }),
+    ],
+  }).summarize();
+
+  expect(earnings.byMonth).toEqual([
+    { month: '2026-11', totalCents: 5500 },
+    { month: '2026-12', totalCents: 2750 },
+  ]);
+});
+
 it('reads the current system time when called', () => {
   vi.useFakeTimers({ now: new Date(submittedAt) });
   try {
