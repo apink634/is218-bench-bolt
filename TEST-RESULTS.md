@@ -441,3 +441,68 @@
 | Axe accessibility | ⏭️ Not run (fast mode) | — | Skipped in fast mode |
 
 **Overall: ✅ Pass**
+
+## 2026-12-02 12:38 EST — Local run (`npm run verify`)
+
+| Check | Result | Expected | Observed |
+|---|---|---|---|
+| ESLint | ❌ Fail | 0 errors | npm run lint exited with status 1; see command output |
+| TypeScript + svelte-check | ⏭️ Not run | — | Skipped because an earlier check failed |
+| Vitest unit tests | ⏭️ Not run | — | Skipped because an earlier check failed |
+| Production build | ⏭️ Not run | — | Skipped because an earlier check failed |
+| Playwright E2E | ⏭️ Not run | — | Skipped because an earlier check failed |
+| Axe accessibility | ⏭️ Not run | — | Skipped because an earlier check failed |
+
+**Overall: ❌ Fail**
+
+## 2026-12-02 12:38 EST — Local run (`npm run verify`)
+
+| Check | Result | Expected | Observed |
+|---|---|---|---|
+| ESLint | ✅ Pass | 0 errors | 0 errors |
+| TypeScript + svelte-check | ❌ Fail | 0 errors and warnings | npm run check exited with status 1; see command output |
+| Vitest unit tests | ⏭️ Not run | — | Skipped because an earlier check failed |
+| Production build | ⏭️ Not run | — | Skipped because an earlier check failed |
+| Playwright E2E | ⏭️ Not run | — | Skipped because an earlier check failed |
+| Axe accessibility | ⏭️ Not run | — | Skipped because an earlier check failed |
+
+**Overall: ❌ Fail**
+
+## 2026-12-02 12:39 EST — Local run (`npm run verify`)
+
+| Check | Result | Expected | Observed |
+|---|---|---|---|
+| ESLint | ✅ Pass | 0 errors | 0 errors |
+| TypeScript + svelte-check | ✅ Pass | 0 errors and warnings | 0 errors and warnings |
+| Vitest unit tests | ✅ Pass | All tests pass | All unit tests passed |
+| Production build | ✅ Pass | Build succeeds | Build succeeded |
+| Playwright E2E | ❌ Fail | All tests pass | npm run test:e2e exited with status 1; see command output |
+| Axe accessibility | ⏭️ Not run | — | Skipped because an earlier check failed |
+
+**Overall: ❌ Fail**
+
+## 2026-12-02 12:41 EST — Local run (`npm run verify`)
+
+| Check | Result | Expected | Observed |
+|---|---|---|---|
+| ESLint | ✅ Pass | 0 errors | 0 errors |
+| TypeScript + svelte-check | ✅ Pass | 0 errors and warnings | 0 errors and warnings |
+| Vitest unit tests | ✅ Pass | All tests pass | All unit tests passed |
+| Production build | ✅ Pass | Build succeeds | Build succeeded |
+| Playwright E2E | ✅ Pass | All tests pass | All browser tests passed |
+| Axe accessibility | ✅ Pass | 0 violations | 0 violations |
+
+**Overall: ✅ Pass**
+
+## 2026-12-02 12:47 EST — Local run (pre-commit hook)
+
+| Check | Result | Expected | Observed |
+|---|---|---|---|
+| ESLint | ✅ Pass | 0 errors | 0 errors |
+| TypeScript + svelte-check | ✅ Pass | 0 errors and warnings | 0 errors and warnings |
+| Vitest unit tests | ✅ Pass | All tests pass | All unit tests passed |
+| Production build | ✅ Pass | Build succeeds | Build succeeded |
+| Playwright E2E | ⏭️ Not run (fast mode) | — | Skipped in fast mode |
+| Axe accessibility | ⏭️ Not run (fast mode) | — | Skipped in fast mode |
+
+**Overall: ✅ Pass**
