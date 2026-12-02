@@ -272,3 +272,29 @@
 | Axe accessibility | ⏭️ Not run (fast mode) | — | Skipped in fast mode |
 
 **Overall: ✅ Pass**
+
+## 2026-12-01 23:15 EST — Local run (`npm run verify`)
+
+| Check | Result | Expected | Observed |
+|---|---|---|---|
+| ESLint | ✅ Pass | 0 errors | 0 errors |
+| TypeScript + svelte-check | ✅ Pass | 0 errors and warnings | 0 errors and warnings |
+| Vitest unit tests | ✅ Pass | All tests pass | All unit tests passed |
+| Production build | ✅ Pass | Build succeeds | Build succeeded |
+| Playwright E2E | ✅ Pass | All tests pass | All browser tests passed |
+| Axe accessibility | ✅ Pass | 0 violations | 0 violations |
+
+**Overall: ✅ Pass**
+
+## 2026-12-01 23:15 EST — Local run (pre-commit hook)
+
+| Check | Result | Expected | Observed |
+|---|---|---|---|
+| ESLint | ✅ Pass | 0 errors | 0 errors |
+| TypeScript + svelte-check | ✅ Pass | 0 errors and warnings | 0 errors and warnings |
+| Vitest unit tests | ✅ Pass | All tests pass | All unit tests passed |
+| Production build | ✅ Pass | Build succeeds | Build succeeded |
+| Playwright E2E | ⏭️ Not run (fast mode) | — | Skipped in fast mode |
+| Axe accessibility | ⏭️ Not run (fast mode) | — | Skipped in fast mode |
+
+**Overall: ✅ Pass**
