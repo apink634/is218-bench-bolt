@@ -34,15 +34,19 @@ sign back in as an employee **in the same browser**.
 | 2 | Core logic (no UI) | ✅ Done |
 | 3 | Sign-in & navigation | ✅ Done |
 | 4 | Customer side: intake form, request list, editing | ✅ Done |
-| 5 | Employee side: status tabs and status changes | ⏳ Next |
-| 6 | Earnings overview | ⏳ |
-| 7 | Final pass | ⏳ |
+| 5 | Employee side: status tabs and status changes | ✅ Done |
+| 6 | Earnings overview | ✅ Done |
+| 7 | Final verification and deployment | See the verification log and Pages deployment |
 
 What works now:
 - Sign in, stay signed in, sign out; each role only sees its own pages.
 - Customers submit repair requests (photo optional) with a live total, see their own requests
   newest first, and edit a request while it is still "Requested".
 - Tracking numbers count up from `000001`.
+- Employees view the oldest repair requests first, move jobs from Requested to In Progress to
+  Complete, and can finish a job without attaching a photo.
+- Earnings shows completed-job totals, a monthly trend, a breakdown by repair type, and card
+  and cash earnings.
 
 ## Tech stack
 
@@ -71,7 +75,20 @@ Each run appends a dated entry to [TEST-RESULTS.md](TEST-RESULTS.md).
 - **Before a commit**, `verify:fast` runs; any failure blocks the commit.
 - **Before a push**, `verify` runs; any failure blocks the push.
 - **Pull requests** run the same checks in GitHub Actions, and **`main`** deploys to GitHub Pages
-  only when every check passes.
+- **Pull requests** run the same checks in GitHub Actions.
+
+## Deploy to GitHub Pages
+
+1. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+2. In **Settings → Branches** or **Rulesets**, protect `main` and require a pull request and
+   the **verify** status check before merging.
+3. Merge into `main` or run **Deploy to GitHub Pages** manually in the **Actions** tab.
+4. Open the Pages URL from the deployment job. Sign in as an employee, open **Earnings**, and
+   refresh that URL to check that the published app handles direct routes.
+
+The deploy workflow verifies the app with the repository name as its base path before uploading
+the static build. GitHub Pages serves the app's `404.html` fallback for direct links to client-side
+routes.
 
 ## Team workflow
 
