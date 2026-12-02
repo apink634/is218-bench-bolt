@@ -6,8 +6,11 @@
   import type House from '@lucide/svelte/icons/house';
   import type { RouteId } from '$app/types';
 
+  /** Pages without route parameters, e.g. '/customer' but not '/customer/requests/[id]/edit'. */
+  export type StaticRouteId = Exclude<RouteId, `${string}[${string}`>;
+
   export interface NavItem {
-    path: RouteId;
+    path: StaticRouteId;
     label: string;
     icon: typeof House;
   }
@@ -23,7 +26,7 @@
   import { displayName, initials, roleLabel } from '../display';
   import type { UserSession } from '../domain/types';
 
-  let { user, items, homePath }: { user: UserSession; items: NavItem[]; homePath: RouteId } =
+  let { user, items, homePath }: { user: UserSession; items: NavItem[]; homePath: StaticRouteId } =
     $props();
 
   async function signOut() {
