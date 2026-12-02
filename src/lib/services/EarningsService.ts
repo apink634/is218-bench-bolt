@@ -1,4 +1,5 @@
 import { RepairCatalog } from '../domain/RepairCatalog';
+import { timeZone } from '../config';
 import type { PaymentType, RepairTypeId } from '../domain/types';
 import type { RequestRepository } from '../storage/RequestRepository';
 
@@ -7,11 +8,16 @@ interface Breakdown {
   totalCents: number;
 }
 
+const completionMonth = new Intl.DateTimeFormat('en-US', {
+  timeZone, year: 'numeric', month: '2-digit',
+});
+
 export interface EarningsSummary {
   totalCents: number;
   completedCount: number;
   byRepairType: (Breakdown & { id: RepairTypeId; label: string })[];
   byPaymentType: Record<PaymentType, Breakdown>;
+  byMonth: { month: string; totalCents: number }[];
 }
 
 export class EarningsService {
@@ -27,12 +33,21 @@ export class EarningsService {
     };
     let totalCents = 0;
     let completedCount = 0;
+    const monthlyTotals = new Map<string, number>();
 
     for (const request of this.requests.list()) {
       if (request.status !== 'complete') continue;
 
       completedCount += 1;
       totalCents += request.totalCents;
+      const date = new Date(request.completedAt ?? request.updatedAt);
+      if (Number.isFinite(date.getTime())) {
+        const parts = completionMonth.formatToParts(date);
+        const year = parts.find((part) => part.type === 'year')?.value;
+        const month = parts.find((part) => part.type === 'month')?.value;
+        const key = `${year}-${month}`;
+        monthlyTotals.set(key, (monthlyTotals.get(key) ?? 0) + request.totalCents);
+      }
       const payment = byPaymentType[request.paymentType];
       payment.count += 1;
       payment.totalCents += request.totalCents;
@@ -50,6 +65,9 @@ export class EarningsService {
       completedCount,
       byRepairType: byRepairType.map(({ id, label, count, totalCents }) => ({ id, label, count, totalCents })),
       byPaymentType,
+      byMonth: [...monthlyTotals.keys()].sort().map((month) => ({
+        month, totalCents: monthlyTotals.get(month) ?? 0,
+      })),
     };
   }
 }
