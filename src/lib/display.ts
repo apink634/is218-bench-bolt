@@ -1,5 +1,5 @@
 import { timeZone } from './config';
-import type { Role } from './domain/types';
+import type { RequestStatus, Role } from './domain/types';
 
 const wordPattern = /[\s._-]+/;
 
@@ -37,4 +37,25 @@ export function longDate(date: Date): string {
     month: 'long',
     day: 'numeric',
   }).format(date);
+}
+
+export function shortDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-US', { timeZone, month: 'short', day: 'numeric' }).format(
+    new Date(iso),
+  );
+}
+
+export function pluralize(count: number, singular: string, plural = `${singular}s`): string {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
+const statusLabels: Record<RequestStatus, string> = {
+  requested: 'Requested',
+  in_progress: 'In Progress',
+  complete: 'Complete',
+  overdue: 'Overdue',
+};
+
+export function statusLabel(status: RequestStatus): string {
+  return statusLabels[status];
 }
