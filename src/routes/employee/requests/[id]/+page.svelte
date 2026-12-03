@@ -82,9 +82,11 @@
           <div><dt>Completed at</dt><dd>{request.completedAt ? dates.format(new Date(request.completedAt)) : 'Pending'}</dd></div>
           <div><dt>Last updated</dt><dd>{dates.format(new Date(request.updatedAt))}</dd></div>
         </dl>
-        <div class="actions">
-          <EmployeeRequestActions {request} onchange={(next) => { updated = next; title?.focus(); }} />
-        </div>
+        {#if request.status === 'requested' || request.status === 'in_progress'}
+          <div class="actions">
+            <EmployeeRequestActions {request} onchange={(next) => { updated = next; title?.focus(); }} />
+          </div>
+        {/if}
       </section>
       <section class="card history" aria-labelledby="history-title">
         <h2 id="history-title">Status history</h2>
@@ -131,6 +133,7 @@
   .pictures > div { display: grid; justify-items: center; align-content: center; min-height: 8rem; padding: 1rem; text-align: center; background: var(--color-field); border: 1px dashed var(--color-ink-muted); border-radius: .75rem; color: var(--color-ink-muted); }
   .pictures dt { margin-top: .65rem; color: var(--color-ink); text-transform: none; letter-spacing: normal; font-size: .95rem; }
   .metadata { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .metadata:last-child { border-end-start-radius: inherit; border-end-end-radius: inherit; }
   .metadata > :last-child { text-align: right; }
   .history { padding: clamp(1rem, 3vw, 2rem); }
   ol { margin-bottom: 0; padding-left: 1.5rem; }
